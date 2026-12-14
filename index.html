@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web3 Guestbook — Buku Tamu & Ulasan Publik On-Chain</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Ethers.js v6 via CDN (Langsung jalan tanpa npm install / Node.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="badge-web3">ETHEREUM SMART CONTRACT</span>
+        <h1>Buku Tamu & Ulasan Publik</h1>
+        <p class="subtitle">Catat jejak kunjungan dan ulasan secara permanen di Blockchain</p>
+      </div>
+      <button id="btnConnect" class="btn-primary">Hubungkan MetaMask</button>
+    </header>
+
+    <div id="walletBar" class="wallet-bar hidden">
+      <div>
+        <span class="dot"></span>
+        <span>Wallet Terhubung: <strong id="walletAddress">-</strong></span>
+      </div>
+      <span id="networkBadge" class="network-tag">-</span>
+    </div>
+
+    <div id="configWarning" class="warning-box">
+      <strong>Langkah Awal:</strong> Pastikan Anda sudah men-deploy <code>contracts/Guestbook.sol</code> di Remix IDE dan menempelkan <strong>Contract Address</strong> ke file <code>app.js</code> baris ke-2.
+    </div>
+
+    <section class="card">
+      <h2>Tulis Pesan / Ulasan Baru</h2>
+      <form id="formPesan">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputNama">Nama Pengunjung (Opsional)</label>
+            <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso (kosongkan = Anonim)" />
+          </div>
+          <div class="form-group">
+            <label for="inputRating">Penilaian / Rating</label>
+            <select id="inputRating">
+              <option value="5">⭐⭐⭐⭐⭐ (5 - Sangat Baik)</option>
+              <option value="4">⭐⭐⭐⭐ (4 - Baik)</option>
+              <option value="3">⭐⭐⭐ (3 - Cukup)</option>
+              <option value="2">⭐⭐ (2 - Kurang)</option>
+              <option value="1">⭐ (1 - Buruk)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputPesan">Isi Pesan atau Ulasan</label>
+          <textarea id="inputPesan" rows="3" placeholder="Tuliskan pesan, kesan, atau ulasan Anda di sini..." required></textarea>
+        </div>
+
+        <button type="submit" id="btnKirim" class="btn-primary full-width">
+          Kirim & Simpan ke Blockchain
+        </button>
+      </form>
+      <p id="statusText" class="status"></p>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <div>
+          <h2>Daftar Pesan & Ulasan (<span id="totalPesan">0</span>)</h2>
+          <p class="small-muted">Data dibaca langsung dari Smart Contract (Immutable)</p>
+        </div>
+        <button id="btnRefresh" class="btn-secondary">Muat Ulang</button>
+      </div>
+
+      <div id="daftarPesan" class="message-list">
+        <p class="empty">Klik "Hubungkan MetaMask" di atas untuk memuat catatan buku tamu...</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
